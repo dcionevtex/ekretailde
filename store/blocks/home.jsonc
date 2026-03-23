@@ -1,0 +1,503 @@
+{
+  "store.home": {
+    "blocks": ["responsive-layout.desktop", "responsive-layout.mobile"]
+  },
+  "responsive-layout.desktop": {
+    "children": [
+      "flex-layout.row#imageList",
+      "flex-layout.row#shopByCategory",
+      "flex-layout.row#shopByCategoryTitle",
+      // Deprecated
+      // "flex-layout.row#shopByBrand",
+      "flex-layout.row#shelf1",
+      "flex-layout.row#imageBanners",
+      "flex-layout.row#singleBanner",
+      "flex-layout.row#popular",
+      "flex-layout.row#trending",
+      "flex-layout.row#benefits",
+      "flex-layout.row#newsletter"
+    ]
+  },
+
+  "flex-layout.row#imageList": {
+    "props": {
+      "blockClass": "full-banner"
+    },
+    "children": ["list-context.image-list#homeBanners"]
+  },
+  "flex-layout.row#imageList--mobile": {
+    "props": {
+      "blockClass": ["full-banner", "full-banner--mobile"],
+      "fullWidth": true
+    },
+    "children": ["list-context.image-list#homeBanners"]
+  },
+  "list-context.image-list#homeBanners": {
+    "children": ["slider-layout#demo-images"],
+    "props": {
+      "height": 400,
+      "images": [
+        {
+          "width": "1270px",
+          "image": "assets/Untitled.png",
+          "mobileImage": "assets/slide-desktop-mobilite.webp",
+          "description": "something something"
+        },
+        {
+          "width": "1376px",
+          "image": "assets/slider-desktop-reassurances-2025.webp",
+          "mobileImage": "assets/slider-desktop-reassurances-2025.webp",
+          "description": "something something"
+        }
+      ]
+    }
+  },
+  "slider-layout#demo-images": {
+    "props": {
+      "blockClass": ["homeSlider", "dotsCustom"],
+      "itemsPerPage": {
+        "desktop": 1,
+        "tablet": 1,
+        "phone": 1
+      },
+      "infinite": false,
+      "showNavigationArrows": "desktopOnly"
+    }
+  },
+  "flex-layout.row#shopByCategory": {
+    "props": {
+      "blockClass": "shopByCategorySection"
+    },
+    "children": ["flex-layout.col#shopByCategory"]
+  },
+  "flex-layout.col#shopByCategory": {
+    "props": {
+      "blockClass": "shopByCategory"
+    },
+    "children": ["rich-text#shopByTitle", "flex-layout.row#categories"]
+  },
+
+  "flex-layout.row#shopByCategoryTitle": {
+    "props": {
+      "blockClass": "shopByCategorySection"
+    },
+    "children": ["flex-layout.col#shopByCategoryTitle"]
+  },
+  "flex-layout.col#shopByCategoryTitle": {
+    "props": {
+      "blockClass": "shopByCategory"
+    },
+    "children": ["rich-text#shopByCat"]
+  },  
+
+  "rich-text#shopByTitle": { 
+    "props": {
+      "text": "### Promoted Categories",
+      "blockClass": "shopByCategoryTitle",
+      "textAlignment": "CENTER",
+      "textPosition": "CENTER"
+    }
+  },
+  "rich-text#shopByCat": {
+    "props": {
+      "text": "### Deals of the Week",
+      "blockClass": "shopByCategoryTitle",
+      "textAlignment": "CENTER",
+      "textPosition": "CENTER"
+    }
+  },
+  "flex-layout.row#categories": {
+    "props": {
+      "blockClass": "shopByCategory",
+      "horizontalAlign": "center",
+      "verticalAlign": "center",
+      "preventHorizontalStretch": true,
+      "preventVerticalStretch": true,
+      "fullWidth": true
+    },
+    "children": [
+      "link#shoBy1",
+      "link#shoBy2",
+      "link#shoBy3",
+      "link#shoBy4",
+      "link#shoBy5",
+      "link#shoBy6"
+    ]
+  },
+  "link#shoBy1": {
+    "children": ["image#shoBy1", "rich-text#cat1"],
+    "props": {
+      "href": "/apparel",
+      "blockClass": "shopByLink"
+    }
+  },
+  "link#shoBy2": {
+    "children": ["image#shoBy2", "rich-text#cat2"],
+    "props": {
+      "href": "/beverage",
+      "blockClass": "shopByLink"
+    }
+  },
+  "link#shoBy3": {
+    "children": ["image#shoBy3", "rich-text#cat3"],
+    "props": {
+      "href": "/safety",
+      "blockClass": "shopByLink"
+    }
+  },
+  "link#shoBy4": {
+    "children": ["image#shoBy4", "rich-text#cat4"],
+    "props": {
+      "href": "/Agribusiness",
+      "blockClass": "shopByLink"
+    }
+  },
+  "link#shoBy5": {
+    "children": ["image#shoBy5", "rich-text#cat5"],
+    "props": {
+      "href": "/home-appliance",
+      "blockClass": "shopByLink"
+    }
+  },
+  "link#shoBy6": {
+    "children": ["image#shoBy6", "rich-text#cat6"],
+    "props": {
+      "href": "/computer",
+      "blockClass": "shopByLink"
+    }
+  },
+  "image#shoBy1": {
+    "props": {
+      "src": "https://images.pexels.com/photos/4487444/pexels-photo-4487444.jpeg",
+      "blockClass": "shoByImage"
+    }
+  },
+  "image#shoBy2": {
+    "props": {
+      "src": "https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg",
+      "blockClass": "shoByImage"
+    }
+  },
+  "image#shoBy3": {
+    "props": {
+      "src": "https://images.pexels.com/photos/8488010/pexels-photo-8488010.jpeg",
+      "blockClass": "shoByImage"
+    }
+  },
+  "image#shoBy4": {
+    "props": {
+      "src": "https://images.pexels.com/photos/8821015/pexels-photo-8821015.jpeg",
+      "blockClass": "shoByImage"
+    }
+  },
+  "image#shoBy5": {
+    "props": {
+      "src": "https://images.pexels.com/photos/6474446/pexels-photo-6474446.jpeg",
+      "blockClass": "shoByImage"
+    }
+  },
+  "image#shoBy6": {
+    "props": {
+      "src": "https://images.pexels.com/photos/4604566/pexels-photo-4604566.jpeg",
+      "blockClass": "shoByImage"
+    }
+  },
+  "rich-text#cat1": {
+    "props": {
+      "text": "Heavy Machinery",
+      "blockClass": "shopByCategory"
+    }
+  },
+  "rich-text#cat2": {
+    "props": {
+      "text": "Home & Decor",
+      "blockClass": "shopByCategory"
+    }
+  },
+  "rich-text#cat3": {
+    "props": {
+      "text": "Construction Safe PPE",
+      "blockClass": "shopByCategory"
+    }
+  },
+  "rich-text#cat4": {
+    "props": {
+      "text": "Tools",
+      "blockClass": "shopByCategory"
+    }
+  },
+  "rich-text#cat5": {
+    "props": {
+      "text": "Paints & Tinting",
+      "blockClass": "shopByCategory"
+    }
+  },
+  "rich-text#cat6": {
+    "props": {
+      "text": "Tiles & Bricks",
+      "blockClass": "shopByCategory"
+    }
+  },
+
+  // Deprecated
+  // "flex-layout.row#shopByBrand": {
+  //   "children": ["flex-layout.col#shopByBrand"]
+  // },
+  // "flex-layout.col#shopByBrand": {
+  //   "props": {
+  //     "blockClass": "shopByBrand"
+  //   },
+  //   "children": [
+  //     "rich-text#sectionTitle",
+  //     "list-context.image-list#brandImages"
+  //   ]
+  // },
+  // "rich-text#sectionTitle": {
+  //   "props": {
+  //     "text": "### Shop by brand",
+  //     "blockClass": "sectionTitle"
+  //   }
+  // },
+  // "list-context.image-list#brandImages": {
+  //   "children": ["slider-layout#brand-images"],
+  //   "props": {
+  //     "height": 328,
+  //     "images": [
+  //       {
+  //         "image": "assets/placeholders/AppleBrand.png",
+  //         "description": "something something",
+  //         "link": {
+  //           "url": "/apple"
+  //         }
+  //       },
+  //       {
+  //         "image": "assets/placeholders/AppleBrand.png",
+  //         "description": "something something",
+  //         "link": {
+  //           "url": "/apple"
+  //         }
+  //       },
+  //       {
+  //         "image": "assets/placeholders/AppleBrand.png",
+  //         "description": "something something",
+  //         "link": {
+  //           "url": "/apple"
+  //         }
+  //       },
+  //       {
+  //         "image": "assets/placeholders/AppleBrand.png",
+  //         "description": "something something",
+  //         "link": {
+  //           "url": "/apple"
+  //         }
+  //       },
+  //       {
+  //         "image": "assets/placeholders/AppleBrand.png",
+  //         "description": "something something",
+  //         "link": {
+  //           "url": "/apple"
+  //         }
+  //       },
+  //       {
+  //         "image": "assets/placeholders/AppleBrand.png",
+  //         "description": "something something",
+  //         "link": {
+  //           "url": "/apple"
+  //         }
+  //       }
+  //     ]
+  //   }
+  // },
+  // "slider-layout#brand-images": {
+  //   "props": {
+  //     "blockClass": "brandSlider",
+  //     "itemsPerPage": {
+  //       "desktop": 6,
+  //       "tablet": 4,
+  //       "phone": 3
+  //     },
+  //     "infinite": false
+  //   }
+  // },
+
+  "flex-layout.row#shelf1": {
+    "children": ["list-context.product-list#productSlider"],
+    "props": {
+      "blockClass": "shelfComplete"
+    }
+  },
+  "list-context.product-list#productSlider": {
+    "blocks": ["product-summary.shelf#complete"],
+    "children": ["slider-layout#products"],
+    "props": {
+      "orderBy": "OrderByReleaseDateDESC"
+    }
+  },
+  "slider-layout#products": {
+    "props": {
+      "itemsPerPage": {
+        "desktop": 6,
+        "tablet": 3,
+        "phone": 1
+      },
+      "infinite": false,
+      "fullWidth": true,
+      "showPaginationDots": "desktopOnly",
+      "showNavigationArrows": "desktopOnly",
+      "blockClass": "shelfStyle1"
+    }
+  },
+  "slider-layout#productsMobile": {
+    "props": {
+      "itemsPerPage": {
+        "desktop": 6,
+        "tablet": 3,
+        "phone": 2
+      },
+      "infinite": false,
+      "fullWidth": true,
+      "showNavigationArrows": "desktopOnly",
+      "blockClass": "shelfStyle1"
+    }
+  },
+  "flex-layout.row#imageBanners": {
+    "props": {
+      "blockClass": "imageBanners",
+      "preventHorizontalStretch": true
+    },
+    "children": [
+      "flex-layout.col#banner1",
+      "flex-layout.col#banner2",
+      "flex-layout.col#banner3"
+    ]
+  },
+  "flex-layout.col#banner1": {
+    "props": {
+      "preventVerticalStretch": true
+    },
+    "children": [
+      "image#bannerFirst",
+      "rich-text#bannerTitle1",
+      "rich-text#bannerDesc1",
+      "rich-text#bannerLink1"
+    ]
+  },
+  "flex-layout.col#banner2": {
+    "props": {
+      "preventVerticalStretch": true
+    },
+    "children": [
+      "image#bannerSecond",
+      "rich-text#bannerTitle2",
+      "rich-text#bannerDesc2",
+      "rich-text#bannerLink2"
+    ]
+  },
+  "flex-layout.col#banner3": {
+    "props": {
+      "preventVerticalStretch": true
+    },
+    "children": [
+      "image#bannerThird",
+      "rich-text#bannerTitle3",
+      "rich-text#bannerDesc3",
+      "rich-text#bannerLink3"
+    ]
+  },
+  "image#bannerFirst": {
+    "props": {
+      "src": "assets/banner1.png",
+      "maxHeight": 256,
+      "blockClass": "bannerThird"
+    }
+  },
+  "image#bannerSecond": {
+    "props": {
+      "src": "assets/banner2.jpg",
+      "maxHeight": 256,
+      "blockClass": "bannerThird"
+    }
+  },
+  "image#bannerThird": {
+    "props": {
+      "src": "assets/banner3.jpg",
+      "maxHeight": 256,
+      "blockClass": "bannerThird"
+    }
+  },
+  "rich-text#bannerTitle1": {
+    "props": {
+      "text": "#### Bosch discount Week",
+      "blockClass": "bannerTitle",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerDesc1": {
+    "props": {
+      "text": "Power up your projects with exclusive Bosch deals. Top-quality tools now at unbeatable prices!”",
+      "blockClass": "bannerDesc",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerLink1": {
+    "props": {
+      "text": "See More",
+      "blockClass": "bannerLink",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerTitle2": {
+    "props": {
+      "text": "#### Escalade",
+      "blockClass": "bannerTitle",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerDesc2": {
+    "props": {
+      "text": "Unbeatable deals on premium paints & tinting solutions.Refresh your spaces at the best prices!",
+      "blockClass": "bannerDesc",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerLink2": {
+    "props": {
+      "text": "See More",
+      "blockClass": "bannerLink",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerTitle3": {
+    "props": {
+      "text": "#### Back to School",
+      "blockClass": "bannerTitle",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerDesc3": {
+    "props": {
+      "text": "Solid deals on cement, gravel, and stones.Build stronger for less – shop now!",
+      "blockClass": "bannerDesc",
+      "textAlignment": "CENTER"
+    }
+  },
+  "rich-text#bannerLink3": {
+    "props": {
+      "text": "See More",
+      "blockClass": "bannerLink",
+      "textAlignment": "CENTER"
+    }
+  },
+  "flex-layout.row#singleBanner": {
+    "props": {
+      "blockClass": "singleBanner"
+    },
+    "children": ["image#singleBanner"]
+  },
+  "image#singleBanner": {
+    "props": {
+      "src": "",
+      "maxHeight": 256
+    }
+  }
+}

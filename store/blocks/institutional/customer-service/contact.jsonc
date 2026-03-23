@@ -1,0 +1,90 @@
+{
+  "store.custom#contact": {
+    "blocks": [
+      "flex-layout.row#institutional--contact"
+    ]
+  },
+
+  "flex-layout.row#institutional--contact": {
+    "children": ["image#mobile-phone", "flex-layout.col#text--contact"]
+  },
+
+  "flex-layout.col#text--contact": {
+    "children": [
+      "rich-text#title--contact",
+      "form#contactform"
+    ],
+    "props": {
+      "blockclass": "textColumn",
+      "preventVerticalStretch": true
+    }
+  },
+
+  "rich-text#title--contact": {
+    "props": {
+      "text": "# Contact Us",
+      "blockClass": "title"
+    }
+  },
+
+"form#contactform": {
+    "props": {
+      "entity": "democontactform",
+      "schema": "contactform"
+    },
+    "children": [
+      "form-input.text#name",
+      "form-input.text#email",
+      "form-input.text#subject",
+      "form-input.textarea#message", 
+      "form-submit#contact"
+    ],
+    "blocks": ["form-success#contact"]
+  },
+
+
+  "form-input.text#name": { 
+    "props": {
+      "pointer": "#/properties/name",
+      "label": "Your Name"
+    }
+  },
+  "form-input.text#email": {
+    "props": {
+      "pointer": "#/properties/email",
+      "label": "Your contact email"
+    }
+  },
+  "form-input.text#subject": {
+    "props": {
+      "pointer": "#/properties/subject",
+      "label": "Subject"
+    }
+  },
+  "form-input.textarea#message": {
+    "props": {
+      "pointer": "#/properties/body",
+      "label": "Your Message",
+      "placeholder": "How can we help you?"
+    }
+  },
+  "form-submit#contact": {
+    "props": {
+      "label": "Send message now"
+    }
+  },
+  "form-success#contact": {
+    "children": [
+      "rich-text#successSubmit"
+    ]
+  },
+  "rich-text#successSubmit": {
+    "props": {
+      "text": "# Merci beaucoup",
+      "blockClass": "title"
+    }
+  }
+   
+  
+
+}
