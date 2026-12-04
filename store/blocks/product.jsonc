@@ -17,6 +17,7 @@
       "flex-layout.row#divider",
       "flex-layout.row#box",
       "product-kit#buy-together",
+      "check-permission#sellers",
       "flex-layout.row#description-and-gallery",
       "flex-layout.row#features",
       "flex-layout.row#specification",
@@ -36,10 +37,36 @@
       "flex-layout.row#breadcrumb",
       "flex-layout.row#product-details",
       "product-kit#buy-together", // This block won't work if it's not a direct children of store.product
+      "check-permission#sellers",
       "flex-layout.row#description-and-gallery",
       "flex-layout.row#features",
       "flex-layout.row#specification",
       "flex-layout.row#reviews-and-ratings"
     ]
+  },
+  // Same roles as check-permission#product-price (product/box.jsonc): the seller table shows prices.
+  "check-permission#sellers": {
+    "props": {
+      "roles": [
+        "store-admin",
+        "sales-admin",
+        "sales-manager",
+        "sales-representative",
+        "customer-admin",
+        "customer-approver",
+        "customer-buyer"
+      ]
+    },
+    "blocks": ["allowed-content#sellers"]
+  },
+  "allowed-content#sellers": {
+    "children": ["flex-layout.row#sellers"]
+  },
+  "flex-layout.row#sellers": {
+    "props": {
+      "marginBottom": 7,
+      "fullWidth": true
+    },
+    "children": ["seller-table#pdp"]
   }
 }

@@ -3,21 +3,37 @@
 .lowStockText {
   font-size: 12px;
   line-height: 16px;
-  color: #ff7d30;
-  font-family: Roboto;
+  color: var(--warning);
+  font-family: inherit;
   font-weight: 700;
 }
 
 .highStockText {
   font-size: 12px;
   line-height: 16px;
-  color: #000;
-  font-family: Roboto;
+  color: var(--ink);
+  font-family: inherit;
   font-weight: 400;
 }
 
 .highStockText {
-  color: #ff5f00;
+  color: var(--warning);
   font-weight: 500;
   font-size: 14px;
+}
+
+/* Compact product card */
+.highStockText--summary,
+.lowStockText--summary {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.highStockText--summary {
+  color: var(--success);
+}
+
+.lowStockText--summary {
+  color: var(--warning);
 }

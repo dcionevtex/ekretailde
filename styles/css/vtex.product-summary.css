@@ -12,7 +12,7 @@
 }
 
 .container--summaryComplete:hover {
-  border-color: #dee7ef;
+  border-color: var(--line);
 }
 
 .container--summaryComplete:hover
@@ -37,7 +37,7 @@
   :global(.vtex-flex-layout-0-x-flexRow--product-summary-buy-button)
   :global(.vtex-button) {
   border: none;
-  background-color: #ff5f00;
+  background-color: var(--ink);
   height: 48px;
   border-radius: 4px;
 }
@@ -69,7 +69,7 @@
 
 .container--summaryComplete .productBrandContainer {
   font-size: 14px;
-  color: #f07e25;
+  color: var(--accent);
   font-weight: 500;
   line-height: 20px;
   text-align: left;
@@ -83,9 +83,10 @@
   text-align: left;
   font-size: 16px;
   line-height: 22px;
-  color: #000;
+  color: var(--ink);
   width: 100%;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  min-height: 44px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -101,9 +102,16 @@
 
 .container--summaryComplete .image {
   margin-bottom: 16px;
-  width: 196px;
-  height: 196px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
+}
+
+@media (max-width: 40rem) {
+  .container--summaryComplete {
+    padding: 12px 8px;
+  }
 }
 
 .element--summaryComplete {
@@ -135,8 +143,8 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 400;
-  font-family: Roboto;
-  color: #717786;
+  font-family: inherit;
+  color: var(--muted);
 }
 
 .currencyCode {
@@ -202,7 +210,7 @@
 .element--trendingSummary .productBrand {
   font-weight: 700;
   text-align: left;
-  color: #000;
+  color: var(--ink);
   font-size: 16px;
   line-height: 22px;
 }
@@ -234,7 +242,7 @@
   :global(.vtex-button) {
   border: none;
   height: 48px;
-  background: #ff5f00;
+  background: var(--ink);
 }
 
 .element--comparison-page-summary .sellingPrice,
@@ -259,7 +267,7 @@
 
 .element--summarySearch .productBrandContainer .productBrandName {
   font-size: 14px;
-  color: #f07e25;
+  color: var(--accent);
   font-weight: 500;
   line-height: 20px;
   margin-bottom: 4px;
@@ -273,7 +281,7 @@
 .element--summarySearch .nameContainer .productBrand {
   font-size: 12px;
   line-height: 18px;
-  color: #000;
+  color: var(--ink);
 }
 
 /* END - Search Bar Summary */
@@ -299,7 +307,7 @@
 
   .element--summaryComplete .price_sellingPrice {
     font-size: 20px;
-    color: #000;
+    color: var(--ink);
     line-height: 24px;
     font-weight: 500;
   }

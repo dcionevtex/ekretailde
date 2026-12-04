@@ -1,5 +1,5 @@
 .triggerContainer--quickviewTrigger {
-  background: #f3f9fe;
+  background: var(--ground);
   position: absolute;
   width: 38px;
   height: 38px;
@@ -56,7 +56,7 @@
   right: -12px;
   min-height: initial;
   border-radius: 50%;
-  background: #dee7ef;
+  background: var(--line);
   border: none;
   outline: none;
 }

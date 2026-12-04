@@ -3,23 +3,38 @@
 :global(.vtex-minicart-2-x-drawer),
 :global(.vtex-telemarketing-2-x-portalContainer),
 :global(.vtex-login-2-x-portalContainer) {
-  --black-dark: #000000;
-  --fresh-blue: #f07e25;
-  --fresh-blue-dark: #d4700f;
-  --fresh-blue-lightest: #fff3e8;
-  --fresh-orange: #ff5f00;
-  --fresh-darkest: #003364;
-  --green-dark: #468a2e;
-  --black-medium: #717786;
-  --b2b-header-blue-medium: #f07e25;
+  /* Design system (docs/redesign/DESIGN_SYSTEM.md) */
+  --ink: #141414;
+  --ink-hover: #2e2e2e;
+  --ink-soft: #3d3d3d;
+  --muted: #6b6b6b;
+  --subtle: #8c877f;
+  --line: #e4e2de;
+  --line-strong: #cfcac2;
+  --ground: #f6f4f1;
+  --accent: #b54708;
+  --accent-hover: #933a06;
+  --sale: #c8102e;
+  --success: #1e7a3c;
+  --warning: #8a5a00;
+  /* Legacy names kept for existing rules, mapped onto the system */
+  --black-dark: var(--ink);
+  --fresh-blue: var(--accent);
+  --fresh-blue-dark: var(--accent-hover);
+  --fresh-blue-lightest: var(--ground);
+  --fresh-orange: var(--ink);
+  --fresh-darkest: var(--ink);
+  --green-dark: var(--success);
+  --black-medium: var(--muted);
+  --b2b-header-blue-medium: var(--ink);
   --b2b-header-white: #fff;
-  --blue-medium: #f07e25;
-  --b2b-blue-darkest: #8a3d0d;
-  --lines-dark: #bdc9d6;
-  --lines-darker: #a3afbc;
-  --lines-light: #dee7ef;
-  --serious-blue-dark: #f07e25;
-  --serious-black: #142032;
-  --serious-orange: #ff7d30;
+  --blue-medium: var(--accent);
+  --b2b-blue-darkest: var(--ground);
+  --lines-dark: var(--line-strong);
+  --lines-darker: var(--line-strong);
+  --lines-light: var(--line);
+  --serious-blue-dark: var(--ink);
+  --serious-black: var(--ink);
+  --serious-orange: var(--ink);
   --base: #fff;
 }
