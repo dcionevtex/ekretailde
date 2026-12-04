@@ -12,7 +12,7 @@
   color: #fff;
   font-size: 14px;
   line-height: 28px;
-  font-family: Roboto;
+  font-family: inherit;
   font-weight: 500;
 }
 
@@ -28,14 +28,14 @@
 .styledLinkContent--departItem {
   font-size: 16px;
   line-height: 44px;
-  font-family: Roboto;
-  color: #717786;
+  font-family: inherit;
+  color: var(--muted);
 }
 
 .menuContainerNav--menuDrawer {
   padding-bottom: 32px;
   margin-bottom: 32px;
-  border-bottom: 1px solid #dee7ef;
+  border-bottom: 1px solid var(--line);
 }
 
 .styledLinkContainer--currencyFakeDropdown {
@@ -57,7 +57,7 @@
 .styledLinkContent--currencyFakeDropdown {
   font-size: 14px;
   line-height: 42px;
-  font-family: Roboto;
+  font-family: inherit;
   color: #fff;
 }
 

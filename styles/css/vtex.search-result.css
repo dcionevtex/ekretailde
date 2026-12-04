@@ -17,9 +17,9 @@
 .categoryItemName {
   font-size: 16px;
   line-height: 32px;
-  color: #000;
+  color: var(--ink);
   font-weight: 500;
-  font-family: Roboto;
+  font-family: inherit;
 }
 
 .categoryItemChildren {
@@ -27,8 +27,8 @@
   font-size: 14px;
   line-height: 32px;
   font-weight: 400;
-  font-family: Roboto;
-  color: #000;
+  font-family: inherit;
+  color: var(--ink);
   background-color: none !important;
 }
 
@@ -63,16 +63,16 @@
 }
 
 .filterItem :global(.vtex-checkbox__inner-container) {
-  border-color: #a3afbc;
+  border-color: var(--line-strong);
   border-width: 1px;
 }
 
 .filterItem :global(.vtex-checkbox__label) {
   font-size: 14px;
   line-height: 32px;
-  color: #000;
+  color: var(--ink);
   font-weight: 400;
-  font-family: Roboto;
+  font-family: inherit;
 }
 
 .filter__container--b {
@@ -80,15 +80,15 @@
 }
 
 .filter__container {
-  border-color: #e9eff5;
+  border-color: var(--line);
 }
 
 .galleryTitle--layout {
   font-size: 24px;
   line-height: 32px;
-  font-family: Roboto;
+  font-family: inherit;
   font-weight: 500;
-  color: #000;
+  color: var(--ink);
   margin: 0;
   margin-bottom: 8px;
 }
@@ -106,8 +106,8 @@
 .totalProducts--layout {
   font-size: 14px;
   line-height: 20px;
-  color: #000 !important;
-  font-family: Roboto;
+  color: var(--ink) !important;
+  font-family: inherit;
   text-transform: lowercase;
 }
 @media (max-width: 64rem) {
@@ -136,19 +136,19 @@
   .filterApplyButtonWrapper :global(.vtex-button) {
     height: 48px;
     color: #fff;
-    background: #f07e25;
+    background: var(--accent);
     border: none;
     font-weight: bold;
-    font-family: "Roboto";
+    font-family: inherit;
     font-size: 16px;
   }
 
   .filterClearButtonWrapper :global(.vtex-button) {
     height: 48px;
-    border: 1px solid #bdc9d6;
-    color: #f07e25;
+    border: 1px solid var(--line-strong);
+    color: var(--accent);
     font-weight: bold;
-    font-family: "Roboto";
+    font-family: inherit;
     font-size: 16px;
   }
 
@@ -159,8 +159,8 @@
   .accordionFilterItemTitle {
     line-height: 64px;
     font-size: 18px;
-    font-family: Roboto;
-    color: #000;
+    font-family: inherit;
+    color: var(--ink);
   }
 
   .filterAccordionItemBox {
@@ -174,7 +174,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e9eff5;
+    border-bottom: 1px solid var(--line);
   }
 
   .categoryItemChildrenContainer {
@@ -189,7 +189,7 @@
   .categoryItemChildren {
     font-size: 14px;
     line-height: 40px;
-    color: #000;
+    color: var(--ink);
     background: none;
     margin: 0;
   }
@@ -197,13 +197,13 @@
   .filterAccordionItemBox :global(.vtex-checkbox__label) {
     font-size: 14px;
     line-height: 40px;
-    color: #000;
+    color: var(--ink);
     margin: 0;
   }
 
   .galleryItem--normal
     :global(.vtex-product-summary-2-x-container--summaryComplete) {
-    border-bottom: 1px solid #e9eff5;
+    border-bottom: 1px solid var(--line);
     border-radius: 0px;
     padding: 16px 0px;
   }

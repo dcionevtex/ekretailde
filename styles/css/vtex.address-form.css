@@ -1,11 +1,11 @@
 .input{
-    background-color: #f3f5f5;
+    background-color: var(--ground);
 }
 
 .noAppearance{
-    background-color: #f3f5f5;
+    background-color: var(--ground);
 } 
 
 .test{
-    background-color: #000;
+    background-color: var(--ink);
 }

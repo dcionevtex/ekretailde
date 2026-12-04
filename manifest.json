@@ -1,7 +1,7 @@
 {
   "vendor": "ekretailde",
   "name": "b2bnew",
-  "version": "3.0.10",
+  "version": "3.1.0",
   "defaultLocale": "en-GB",
   "builders": {
     "assets": "0.x",
@@ -19,7 +19,6 @@
     "vtex.location-availability": "0.x",
     "vtex.shopper-location": "0.x",
     "vtex.wordpress-integration": "2.x",
-    "vtex.b2b-suite": "0.x",
     "vtex.b2b-suite": "2.x"
   },
   "dependencies": {

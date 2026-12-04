@@ -1,6 +1,6 @@
 {
   "store.search.product-comparison": {
-    "blocks": ["search-result-layout", "flex-layout.row#newsletter"],
+    "blocks": ["search-result-layout"],
     "props": {
       "context": {
         "skusFilter": "ALL",
@@ -9,7 +9,7 @@
     }
   },
   "store.search.product-comparison#brand": {
-    "blocks": ["search-result-layout", "flex-layout.row#newsletter"],
+    "blocks": ["search-result-layout"],
     "props": {
       "context": {
         "orderByField": "OrderByReleaseDateDESC",
@@ -21,7 +21,7 @@
     }
   },
   "store.search.product-comparison#department": {
-    "blocks": ["search-result-layout", "flex-layout.row#newsletter"],
+    "blocks": ["search-result-layout"],
     "props": {
       "context": {
         "skusFilter": "ALL",
@@ -32,7 +32,7 @@
     }
   },
   "store.search.product-comparison#category": {
-    "blocks": ["search-result-layout", "flex-layout.row#newsletter"],
+    "blocks": ["search-result-layout"],
     "props": {
       "context": {
         "skusFilter": "ALL",
@@ -43,7 +43,7 @@
     }
   },
   "store.search.product-comparison#subcategory": {
-    "blocks": ["search-result-layout", "flex-layout.row#newsletter"],
+    "blocks": ["search-result-layout"],
     "props": {
       "context": {
         "skusFilter": "ALL",
@@ -66,8 +66,7 @@
   "search-result-layout.desktop.product-comparison": {
     "children": [
       "flex-layout.row#searchLayout",
-      "product-comparison-drawer",
-      "flex-layout.row#blog"
+      "product-comparison-drawer"
     ],
     "props": {
       "pagination": "show-more",
@@ -82,6 +81,7 @@
   "flex-layout.row#searchLayout": {
     "children": ["flex-layout.row#filter", "flex-layout.col#pageContent"],
     "props": {
+      "blockClass": "searchLayout",
       "colSizing": "auto",
       "fullWidth": true
     }
@@ -97,7 +97,6 @@
     "children": [
       "flex-layout.row#searchbread",
       "flex-layout.row#searchtitle",
-      "flex-layout.row#SEOText",
       // Deprecated
       // "flex-layout.row#categorySlider",
       "flex-layout.row#searchinfo",
@@ -108,15 +107,6 @@
     "props": {
       "paddingLeft": 7,
       "paddingRight": 7
-    }
-  },
-  "flex-layout.row#SEOText": {
-    "children": ["rich-text#SEOText"]
-  },
-  "rich-text#SEOText": {
-    "props": {
-      "text": "Our Safety Department offers a complete range of certified construction safety equipment to protect workers on every job site. From durable hard hats, safety goggles, and respirators to high-visibility clothing, gloves, boots, and fall protection gear, we provide trusted solutions from leading brands like 3M, Wurth, and Bosch. Designed to meet international safety standards (ANSI, EN, OSHA), our PPE and site safety essentials ensure compliance while delivering comfort and durability. Whether outfitting an entire crew or securing a single project, shop our full selection of construction safety gear online and keep your team safe, visible, and productive.",
-      "blockClass": "SEOText"
     }
   },
 
@@ -211,18 +201,15 @@
   },
   "search-result-layout.mobile": {
     "children": [
-      "flex-layout.row#imageList--mobile",
       "flex-layout.row#searchbread",
       "flex-layout.row#searchtitle",
-      "flex-layout.row#SEOText",
       // Deprecated
       // "flex-layout.row#categorySlider",
       "flex-layout.row#productCountMobile",
       "flex-layout.row#searchinfomobile",
       "flex-layout.row#fetchprevious",
       "flex-layout.row#contentmobile",
-      "flex-layout.row#fetchmore",
-      "flex-layout.row#blogMobile"
+      "flex-layout.row#fetchmore"
     ],
     "props": {
       "pagination": "show-more",
@@ -272,6 +259,18 @@
     "children": ["search-layout-switcher"],
     "props": {
       "blockClass": "switcherMobileCol"
+    }
+  },
+  "filter-navigator.v3": {
+    "props": {
+      "truncateFilters": true,
+      "maxItemsCategory": 8,
+      "appliedFiltersOverview": "show",
+      "priceRangeLayout": "inputAndSlider",
+      "fullWidthOnMobile": true,
+      "navigationTypeOnMobile": "collapsible",
+      "updateOnFilterSelectionOnMobile": true,
+      "totalProductsOnMobile": "show"
     }
   },
   "search-not-found-layout": {

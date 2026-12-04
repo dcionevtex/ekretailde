@@ -92,44 +92,16 @@
       "preventVerticalStretch": true
     },
     "children": [
-      "shopper-location",
-      "rich-text#headStripe1",
-      "rich-text#headStripe2",
-      "rich-text#headStripe3",
-      "rich-text#headStripe4",
-      "rich-text#headStripe5",
+      "rich-text#serviceLine",
       "flex-layout.col#spacer",
+      "shopper-location",
       "check-permission#reseller"
     ]
   },
-  "rich-text#headStripe1": {
+  "rich-text#serviceLine": {
     "props": {
-      "blockClass": "HeaderStripeText",
-      "text": "[Today's Deals](/deals)"
-    }
-  },
-  "rich-text#headStripe2": {
-    "props": {
-      "blockClass": "HeaderStripeText",
-      "text": "[New Releases](/releases)"
-    }
-  },
-  "rich-text#headStripe3": {
-    "props": {
-      "blockClass": "HeaderStripeText",
-      "text": "[Top Sales](/top-sales)"
-    }
-  },
-  "rich-text#headStripe4": {
-    "props": {
-      "blockClass": "HeaderStripeText",
-      "text": "[Costumer Services](/services)"
-    }
-  },
-  "rich-text#headStripe5": {
-    "props": {
-      "blockClass": "HeaderStripeText",
-      "text": "[Gift Cards](/gift-cards)"
+      "blockClass": "serviceLine",
+      "text": "Trade prices for registered businesses · Several sellers, one checkout · Quick Order for repeat purchases"
     }
   },
   "flex-layout.col#logo-desktop": {
@@ -142,11 +114,12 @@
   },
   "logo": {
     "props": {
-      "title": "Logo",
+      "title": "Kontor",
       "href": "/",
-      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpB87yxT1fZgRzdQTp6fgHRkMYZ1tWJTuotA&s",
-      "width": "400"
-    } 
+      "url": "assets/logo.svg",
+      "width": "176",
+      "height": "32"
+    }
   },
   "header-layout.mobile": {
     "children": [
@@ -156,7 +129,6 @@
   "sticky-layout#mobile": {
     "children": [
       "flex-layout.row#mobileHeader",
-      "slider-layout#menuLinks",
       "quotes-locking-modal"
     ],
     "props": {
@@ -166,26 +138,6 @@
   "flex-layout.row#mobileHeader": {
     "children": [
       "flex-layout.col#mobileHeader"
-    ]
-  },
-  "slider-layout#menuLinks": {
-    "props": {
-      "itemsPerPage": {
-        "phone": 2
-      },
-      "centerMode": "to-the-left",
-      "infinite": false,
-      "showNavigationArrows": "never",
-      "showPaginationDots": "never",
-      "blockClass": "stripeSlider",
-      "fullWidth": true
-    },
-    "children": [
-      "rich-text#headStripe1",
-      "rich-text#headStripe2",
-      "rich-text#headStripe3",
-      "rich-text#headStripe4",
-      "rich-text#headStripe5"
     ]
   },
   "flex-layout.col#mobileHeader": {
@@ -254,12 +206,12 @@
   },
   "login": {
     "props": {
-      "iconLabel": "Login"
+      "iconLabel": "Sign in"
     }
   },
   "login#mobile": {
     "props": {
-      "iconLabel": "Login"
+      "iconLabel": "Sign in"
     }
   }
 }

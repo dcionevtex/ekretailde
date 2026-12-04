@@ -14,3 +14,5 @@ react/__tests__/**
 react/.babelrc
 react/.eslintrc
 react/setupTests.js
+# Redesign documentation and evidence are not part of the theme build
+docs/

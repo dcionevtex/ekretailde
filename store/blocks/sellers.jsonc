@@ -65,6 +65,37 @@
       ]
     }
   },
+  "seller-table#pdp": {
+    "children": [
+      "seller-simulate-shipping",
+      "seller-head",
+      "seller-body"
+    ]
+  },
+  "seller-head": {
+    "children": [
+      "seller-head-cell#seller",
+      "seller-head-cell#price",
+      "seller-head-cell#shipping",
+      "seller-head-cell#priceWithShipping",
+      "seller-head-cell#buyButton"
+    ]
+  },
+  "seller-head-cell#seller": {
+    "props": { "title": "Seller" }
+  },
+  "seller-head-cell#price": {
+    "props": { "title": "Price" }
+  },
+  "seller-head-cell#shipping": {
+    "props": { "title": "Shipping" }
+  },
+  "seller-head-cell#priceWithShipping": {
+    "props": { "title": "Price With Shipping" }
+  },
+  "seller-head-cell#buyButton": {
+    "props": { "title": "Add To Cart" }
+  },
   "seller-body": {
     "children": [
       "seller-row"

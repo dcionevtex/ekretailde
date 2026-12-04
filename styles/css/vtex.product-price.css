@@ -2,7 +2,7 @@
   font-size: 24px;
   font-weight: normal;
   line-height: 32px;
-  color: #000000;
+  color: var(--ink);
 }
 
 .sellingPrice .sellingPriceValue--desktop {
@@ -18,24 +18,24 @@
   font-size: 16px;
   line-height: 20px;
   text-decoration-line: line-through;
-  color: #717786;
+  color: var(--muted);
 }
 
 .savings--desktop {
   font-size: 14px;
   line-height: 20px;
-  color: #717786;
+  color: var(--muted);
 }
 
 .savingsValue--desktop {
-  color: #468a2e;
+  color: var(--success);
   font-weight: 500;
 }
 
 .savings--savingSummary {
   display: block;
-  background: #e5f1e1;
-  color: #468a2e;
+  background: #e8f3ec;
+  color: var(--success);
   text-transform: uppercase;
   font-size: 12px;
   line-height: 18px;
@@ -46,7 +46,7 @@
 
 .savings--savingPercentage {
   display: block;
-  background: var(--fresh-orange);
+  background: var(--sale);
   color: #fff;
   text-transform: uppercase;
   font-size: 12px;
@@ -58,21 +58,21 @@
 
 .savings--savingPercent {
   margin-left: 4px;
-  color: #468a2e;
+  color: var(--success);
   font-weight: 500;
 }
 
 @media (max-width: 64rem) {
   .savings--savingPercent {
-    color: #000;
+    color: var(--ink);
   }
 
   .currencyContainer--sticky {
     font-size: 20px;
     line-height: 28px;
-    color: #000;
+    color: var(--ink);
     font-weight: bold;
-    font-family: Roboto;
+    font-family: inherit;
   }
 }
 
@@ -87,4 +87,19 @@
 .sellerName--default {
   color: var(--black-dark);
   font-weight: 500;
+}
+
+/* Compact product card */
+.listPrice--summary {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.sellingPrice--summary {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+  color: var(--ink);
 }

@@ -6,7 +6,7 @@
   },
 
   "flex-layout.row#institutional--contact": {
-    "children": ["image#mobile-phone", "flex-layout.col#text--contact"]
+    "children": ["flex-layout.col#text--contact"]
   },
 
   "flex-layout.col#text--contact": {
@@ -15,7 +15,7 @@
       "form#contactform"
     ],
     "props": {
-      "blockclass": "textColumn",
+      "blockClass": "textColumn",
       "preventVerticalStretch": true
     }
   },
@@ -34,7 +34,7 @@
     },
     "children": [
       "form-input.text#name",
-      "form-input.text#email",
+      "form-input.text#contactEmail",
       "form-input.text#subject",
       "form-input.textarea#message", 
       "form-submit#contact"
@@ -49,7 +49,7 @@
       "label": "Your Name"
     }
   },
-  "form-input.text#email": {
+  "form-input.text#contactEmail": {
     "props": {
       "pointer": "#/properties/email",
       "label": "Your contact email"
@@ -75,12 +75,12 @@
   },
   "form-success#contact": {
     "children": [
-      "rich-text#successSubmit"
+      "rich-text#contactSuccess"
     ]
   },
-  "rich-text#successSubmit": {
+  "rich-text#contactSuccess": {
     "props": {
-      "text": "# Merci beaucoup",
+      "text": "## Thank you. Your message has been sent.",
       "blockClass": "title"
     }
   }

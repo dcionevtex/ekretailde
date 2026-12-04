@@ -14,15 +14,15 @@
 }
 
 .closeIconContainer--menuDrawer {
-  background: #f3f9ff;
+  background: var(--ground);
   margin-bottom: 40px;
 }
 
 .menuIcon {
-  border: 0px solid #dee7ef;
+  border: 0px solid var(--line);
   border-radius: 4px;
   box-sizing: border-box;
-  color: #000;
+  color: var(--ink);
   height: 48px;
   padding: 16px 18px;
   width: 58px;

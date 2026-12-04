@@ -53,7 +53,7 @@
   font-size: 32px;
   line-height: 40px;
   font-weight: 500;
-  font-family: "Roboto";
+  font-family: inherit;
   margin-right: auto;
   color: #fff;
 }
@@ -75,7 +75,7 @@
   
   font-size: 20px;
   line-height: 24px;
-  font-family: Roboto;
+  font-family: inherit;
   color: var(--black-medium);
 }
 
@@ -83,7 +83,7 @@
   color: var(--black-medium);
   font-size: 20px;
   line-height: 24px;
-  font-family: Roboto;
+  font-family: inherit;
 }
 
 .newsletter .buttonContainer {
@@ -97,7 +97,7 @@
   font-size: 16px;
   line-height: 24px;
   font-weight: bold;
-  font-family: Roboto;
+  font-family: inherit;
   outline: none;
   border: none;
   background: none;
@@ -105,10 +105,6 @@
 
 .newsletter .buttonContainer :global(.vtex-button__label) {
   padding: 0;
-}
-
-.imageElement--bannerThird {
-  margin-bottom: 24px;
 }
 
 .logoContainer {
@@ -136,42 +132,11 @@
   border-radius: 0px;
 }
 
-.imageElement--paymentImage {
-  width: 100%;
-  object-fit: contain;
-  max-height: 18px;
-}
-
-.imageElement--networkImage {
-  display: block;
-}
-
-.imageElement--shoByImage {
-  width: 10=%;
-  height: auto;
-  object-fit: contain;
-  max-height: 100%;
-  max-width: 100%;
-  margin-bottom: 16px;
-}
-
 .imageElement--imageCategorySlider {
-  border: 1px solid #dee7ef;
+  border: 1px solid var(--line);
   padding: 16px;
   border-radius: 50%;
   margin-bottom: 12px;
-}
-
-.imageElement--blogImage {
-  display: block;
-  margin-bottom: 16px;
-}
-
-.imageElement--benefitImage {
-  margin: 0px auto 24px;
-  width: 32px;
-  height: 34px;
-  object-fit: contain;
 }
 
 .userAddressContainer {
@@ -186,17 +151,9 @@
 }
 
 @media (max-width: 64rem) {
-  .imageElement--blogImage {
-    width: 100%;
-  }
 
   .container {
     padding: 0px 16px;
-  }
-
-  .imageElement--homeSlider {
-    /*max-height: 384px !important;*/
-    object-fit: cover;
   }
 
   .newsletter {
@@ -229,10 +186,6 @@
     line-height: 20px;
   }
 
-  .imageElement--paymentImage {
-    margin: 0px auto;
-  }
-
   .searchBarInnerContainer--searchMobile :global(.vtex-input-prefix__group) {
     border: none;
   }
@@ -247,7 +200,7 @@
 
   .searchBarIcon--searchMobile:not(.searchBarIcon--searchMobile--clear) {
     background: url("assets/icons/searchMobile.svg");
-    background-color: #c2c5c5;
+    background-color: var(--line-strong);
     width: 18px;
     height: 18px;
     display: block;
@@ -256,11 +209,7 @@
   }
 
   .searchBarIcon--mysearchbar{
-    background-color: #f3f5f5;
-  }
-  .imageElement--singleBanner {
-    width: 100%;
-    object-fit: cover;
+    background-color: var(--ground);
   }
 
   .logoLink {
@@ -283,10 +232,6 @@
     padding: 0;
   }
 
-  .imageElement--networkImage {
-    display: block;
-  }
-
   .resultsList--searchMobile {
     height: 100%;
     max-height: 100%;
@@ -294,12 +239,12 @@
   }
 
   .resultsItem--searchMobile {
-    color: #717786;
+    color: var(--muted);
   }
 
   .resultsItemName--searchMobile,
   .searchTerm--searchMobile {
-    color: #000 !important;
+    color: var(--ink) !important;
   }
 
   .productImagesContainer--sellersPage {
@@ -333,7 +278,7 @@
 }
 
 .productImagesThumbActive--desktop .carouselThumbBorder--desktop {
-  border: 1px solid #f07e25;
+  border: 1px solid var(--accent);
 }
 
 .carouselContainer--desktop .carouselGaleryCursor,
@@ -358,7 +303,7 @@
 
 .productImagesContainer--desktop::after {
   display: block;
-  color: #717786;
+  color: var(--muted);
   content: "Roll over image to zoom in";
   padding-top: 20px;
   padding-left: 116px;
@@ -376,7 +321,7 @@
 .productBrandContainer {
   font-size: 14px;
   line-height: 16px;
-  color: #f07e25;
+  color: var(--accent);
 }
 
 /* Product Name */
@@ -410,11 +355,11 @@
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
-  color: #717786;
+  color: var(--muted);
 }
 
 .skuSelectorContainer--desktop .skuSelectorSelectorImageValue {
-  color: #000000;
+  color: var(--ink);
 }
 
 .skuSelectorContainer--desktop .skuSelectorTextContainer {
@@ -437,7 +382,7 @@
 /* Round SKU Selector */
 
 .skuSelectorContainer--color-round .frameAround {
-  border: 1px solid #bdc9d6;
+  border: 1px solid var(--line-strong);
   bottom: 0;
   left: 0;
   right: 0;
@@ -445,8 +390,8 @@
 }
 
 .skuSelectorContainer--color-round .skuSelectorItem--selected .frameAround {
-  box-shadow: 0 0 0 4px #f3f9ff;
-  border-color: #f07e25;
+  box-shadow: 0 0 0 4px var(--ground);
+  border-color: var(--accent);
 }
 
 .skuSelectorContainer--color-round .skuSelectorInternalBox {
@@ -497,7 +442,7 @@
 }
 
 .productSKUAttributesContainer--inline {
-  color: #717786;
+  color: var(--muted);
   font-size: 14px;
   line-height: 16px;
 }
@@ -699,7 +644,7 @@
 }
 
 .shippingTableCellDeliveryName {
-  background-color: #f3f9ff;
+  background-color: var(--ground);
   padding-top: 32px;
   padding-bottom: 32px;
   height: 92px;
@@ -714,7 +659,7 @@
 
 .shippingTableRow {
   background-color: #fff;
-  border: 1px solid #dee7ef;
+  border: 1px solid var(--line);
   border-radius: 0.25rem;
   display: flex;
   align-items: center;
@@ -728,7 +673,7 @@
 .shippingTableLabel {
   white-space: pre;
   font-weight: 500;
-  color: #000;
+  color: var(--ink);
   position: relative;
   padding-left: 16px;
 }
@@ -765,17 +710,57 @@
   text-align: center;
 }
 .addressInfoAddressContainer{
-  color: #000;
+  color: var(--ink);
 }
-
 
 .autoCompleteOuterContainer--mysearchbar
 {
-  background: #f3f5f5;
+  background: var(--ground);
   border-radius: 50px;
-  color: #4e5d6b;
+  color: var(--ink-soft);
 }
 
 .input{
   background: transparent;
+}
+/* ===== Redesign: imagery (docs/redesign/CREATIVE_DIRECTION.md §4) ===== */
+.imageElement--heroImage {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.imageElement--departmentImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 12%;
+  box-sizing: border-box;
+  mix-blend-mode: multiply;
+}
+
+.imageElement--editorialImage {
+  display: block;
+  width: 15rem;
+  height: 15rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.imageElement--footerLogo {
+  height: 2rem;
+  width: auto;
+}
+
+@media (max-width: 64rem) {
+  .imageElement--heroImage {
+    max-width: 16rem;
+  }
+
+  .imageElement--editorialImage {
+    width: 8rem;
+    height: 8rem;
+  }
 }

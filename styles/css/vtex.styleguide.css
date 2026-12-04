@@ -3,8 +3,8 @@
 .input {
   border-width: 0px;
   border-radius: 50px;
-  background-color: #f3f5f5;
-  color: #4e5d6b;
+  background-color: var(--ground);
+  color: var(--ink-soft);
 }
 
 :global(.vtex-input-prefix__group),

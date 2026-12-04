@@ -4,11 +4,11 @@
 }
 
 .specificationName {
-  color: #717786;
+  color: var(--muted);
 }
 
 .specificationValue {
-  color: #000;
+  color: var(--ink);
 }
 
 .specificationName--bullet-list {

@@ -1,7 +1,7 @@
 .footerLayout {
-  background: var(--b2b-blue-darkest);
-  padding-top: 40px;
-  padding-bottom: 0px;
+  background: var(--ground);
+  margin-top: 4rem;
+  padding: 0;
 }
 
 .footerLayout--relative {
@@ -16,9 +16,8 @@
   z-index: 998;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 40rem) {
   .footerLayout {
-    padding-top: 24px;
-    padding-bottom: 32px;
+    margin-top: 2.5rem;
   }
 }

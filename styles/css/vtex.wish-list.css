@@ -4,7 +4,7 @@
   height: 38px;
   display: block;
   border-radius: 50%;
-  background: #f3f9fe;
+  background: var(--ground);
   transition: all .3s ease;
   opacity: 0;
   text-align: center;
