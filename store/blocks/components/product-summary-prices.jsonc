@@ -1,4 +1,6 @@
 {
+  // Card buying block. Compact on purpose: shipping simulation, seller offers and
+  // full stock detail live on the PDP and in the quickview modal, not in the shelf.
   "check-permission#product-summary-price": {
     "props": {
       "roles": [
@@ -12,13 +14,82 @@
       ]
     },
     "blocks": [
-      "allowed-content#product-price",
-      "disallowed-content#product-price"
+      "allowed-content#product-summary-price",
+      "disallowed-content#product-summary-price"
     ]
   },
   "allowed-content#product-summary-price": {
-    "children": ["product-summary-price"]
+    "children": ["flex-layout.col#summaryBuy"]
   },
+  "flex-layout.col#summaryBuy": {
+    "props": { "blockClass": "summaryBuy", "preventVerticalStretch": true },
+    "children": [
+      "flex-layout.col#summaryPriceBox",
+      "flex-layout.row#summaryStock",
+      "flex-layout.row#summaryActions"
+    ]
+  },
+  // Fixed-height boxes so prices and actions line up across a row of cards,
+  // whether or not a product has a list price or a stock message.
+  "flex-layout.col#summaryPriceBox": {
+    "props": { "blockClass": "summaryPriceBox", "preventVerticalStretch": true },
+    "children": ["product-list-price#summary", "flex-layout.row#summaryPrice"]
+  },
+  "flex-layout.row#summaryStock": {
+    "props": { "blockClass": "summaryStock", "preserveLayoutOnMobile": true },
+    "children": ["product-availability#summary"]
+  },
+  "product-list-price#summary": {
+    "props": { "blockClass": "summary" }
+  },
+  "flex-layout.row#summaryPrice": {
+    "props": {
+      "blockClass": "summaryPrice",
+      "preventHorizontalStretch": true,
+      "preserveLayoutOnMobile": true,
+      "colGap": 2
+    },
+    "children": ["product-selling-price#summary", "rich-text#summaryVat"]
+  },
+  "product-selling-price#summary": {
+    "props": { "blockClass": "summary", "message": "{sellingPriceValue}" }
+  },
+  "rich-text#summaryVat": {
+    "props": { "blockClass": "summaryVat", "text": "incl. VAT" }
+  },
+  "product-availability#summary": {
+    "props": {
+      "threshold": 10,
+      "lowStockMessage": "Only {quantity} left",
+      "highStockMessage": "In stock",
+      "blockClass": "summary"
+    }
+  },
+  "flex-layout.row#summaryActions": {
+    "props": {
+      "blockClass": "summaryActions",
+      "preserveLayoutOnMobile": true,
+      "colGap": 2
+    },
+    "children": ["product-summary-quantity#summary", "add-to-cart-button#summary"]
+  },
+  "product-summary-quantity#summary": {
+    "props": {
+      "showLabel": false,
+      "size": "regular",
+      "selectorType": "dropdown",
+      "blockClass": "summary"
+    }
+  },
+  "add-to-cart-button#summary": {
+    "props": {
+      "text": "Add",
+      "blockClass": "summary",
+      "addToCartFeedback": "customEvent",
+      "customPixelEventId": "add-to-cart-button"
+    }
+  },
+
   "disallowed-content#product-summary-price": {
     "children": ["rich-text#product-summary-price"]
   },

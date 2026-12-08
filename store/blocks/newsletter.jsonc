@@ -2,16 +2,16 @@
   // Deprecated
   "newsletter": {
     "props": {
-      "label": "Get news and special offers!",
+      "label": "New products and trade offers by email",
       "placeholder": "Email address",
-      "submit": "submit"
+      "submit": "Subscribe"
     }
   },
 
   "flex-layout.row#newsletter": {
     "children": ["rich-text#newsletter-title", "newsletter-form"],
     "props": {
-      "blockClass": ["items-center", "bg-blue-medium", "c-on-base--inverted"],
+      "blockClass": "newsletter",
       "paddingBottom": {
         "desktop": 0,
         "mobile": 7
@@ -23,8 +23,7 @@
   "rich-text#newsletter-title": {
     "props": {
       "blockClass": ["newsletter-title"],
-      "text": "### Get news and special offers!",
-      "textColor": "c-on-base--inverted"
+      "text": "### New products and trade offers by email"
     }
   },
 

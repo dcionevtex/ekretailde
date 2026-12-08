@@ -1,503 +1,458 @@
 {
+  // Homepage structure: docs/redesign/PAGE_REDESIGN_SPECIFICATIONS.md §2
   "store.home": {
     "blocks": ["responsive-layout.desktop", "responsive-layout.mobile"]
   },
   "responsive-layout.desktop": {
     "children": [
-      "flex-layout.row#imageList",
-      "flex-layout.row#shopByCategory",
-      "flex-layout.row#shopByCategoryTitle",
-      // Deprecated
-      // "flex-layout.row#shopByBrand",
-      "flex-layout.row#shelf1",
-      "flex-layout.row#imageBanners",
-      "flex-layout.row#singleBanner",
-      "flex-layout.row#popular",
-      "flex-layout.row#trending",
-      "flex-layout.row#benefits",
+      "flex-layout.row#hero",
+      "flex-layout.row#departments",
+      "flex-layout.row#offers",
+      "flex-layout.row#editorial",
+      "flex-layout.row#bestSellers",
+      "flex-layout.row#promises",
+      "flex-layout.row#trade",
       "flex-layout.row#newsletter"
     ]
   },
 
-  "flex-layout.row#imageList": {
+  // 1. Hero
+  "flex-layout.row#hero": {
     "props": {
-      "blockClass": "full-banner"
+      "blockClass": "hero",
+      "fullWidth": true,
+      "colSizing": "auto",
+      "verticalAlign": "middle",
+      "preventVerticalStretch": true
     },
-    "children": ["list-context.image-list#homeBanners"]
+    "children": ["flex-layout.col#heroText", "flex-layout.col#heroImage"]
   },
-  "flex-layout.row#imageList--mobile": {
+  "flex-layout.col#heroText": {
     "props": {
-      "blockClass": ["full-banner", "full-banner--mobile"],
-      "fullWidth": true
+      "blockClass": "heroText",
+      "width": "50%",
+      "verticalAlign": "middle",
+      "preventVerticalStretch": true
     },
-    "children": ["list-context.image-list#homeBanners"]
+    "children": [
+      "rich-text#heroEyebrow",
+      "rich-text#heroTitle",
+      "rich-text#heroBody",
+      "flex-layout.row#heroCtas"
+    ]
   },
-  "list-context.image-list#homeBanners": {
-    "children": ["slider-layout#demo-images"],
+  "rich-text#heroEyebrow": {
     "props": {
-      "height": 400,
-      "images": [
-        {
-          "width": "1270px",
-          "image": "assets/Untitled.png",
-          "mobileImage": "assets/slide-desktop-mobilite.webp",
-          "description": "something something"
-        },
-        {
-          "width": "1376px",
-          "image": "assets/slider-desktop-reassurances-2025.webp",
-          "mobileImage": "assets/slider-desktop-reassurances-2025.webp",
-          "description": "something something"
-        }
-      ]
+      "blockClass": "eyebrow",
+      "text": "Kitchen · Home · Electronics"
     }
   },
-  "slider-layout#demo-images": {
+  "rich-text#heroTitle": {
     "props": {
-      "blockClass": ["homeSlider", "dotsCustom"],
-      "itemsPerPage": {
-        "desktop": 1,
-        "tablet": 1,
-        "phone": 1
-      },
-      "infinite": false,
-      "showNavigationArrows": "desktopOnly"
+      "blockClass": "heroTitle",
+      "text": "# Branded appliances and home goods, priced for your business"
     }
   },
-  "flex-layout.row#shopByCategory": {
+  "rich-text#heroBody": {
     "props": {
-      "blockClass": "shopByCategorySection"
-    },
-    "children": ["flex-layout.col#shopByCategory"]
-  },
-  "flex-layout.col#shopByCategory": {
-    "props": {
-      "blockClass": "shopByCategory"
-    },
-    "children": ["rich-text#shopByTitle", "flex-layout.row#categories"]
-  },
-
-  "flex-layout.row#shopByCategoryTitle": {
-    "props": {
-      "blockClass": "shopByCategorySection"
-    },
-    "children": ["flex-layout.col#shopByCategoryTitle"]
-  },
-  "flex-layout.col#shopByCategoryTitle": {
-    "props": {
-      "blockClass": "shopByCategory"
-    },
-    "children": ["rich-text#shopByCat"]
-  },  
-
-  "rich-text#shopByTitle": { 
-    "props": {
-      "text": "### Promoted Categories",
-      "blockClass": "shopByCategoryTitle",
-      "textAlignment": "CENTER",
-      "textPosition": "CENTER"
+      "blockClass": "heroBody",
+      "text": "Bosch, Siemens, Moccamaster, De'Longhi and more from several sellers in one order. Sign in with your trade account to see your prices."
     }
   },
-  "rich-text#shopByCat": {
+  "flex-layout.row#heroCtas": {
     "props": {
-      "text": "### Deals of the Week",
-      "blockClass": "shopByCategoryTitle",
-      "textAlignment": "CENTER",
-      "textPosition": "CENTER"
-    }
-  },
-  "flex-layout.row#categories": {
-    "props": {
-      "blockClass": "shopByCategory",
-      "horizontalAlign": "center",
-      "verticalAlign": "center",
+      "blockClass": "ctaRow",
+      "colGap": 3,
+      "colSizing": "auto",
+      "horizontalAlign": "left",
       "preventHorizontalStretch": true,
-      "preventVerticalStretch": true,
-      "fullWidth": true
+      "preserveLayoutOnMobile": true
+    },
+    "children": ["link#heroPrimary", "link#heroSecondary"]
+  },
+  "link#heroPrimary": {
+    "props": {
+      "label": "Shop appliances",
+      "href": "/appliances",
+      "displayMode": "button",
+      "buttonProps": { "variant": "primary", "size": "large" },
+      "blockClass": "cta"
+    }
+  },
+  "link#heroSecondary": {
+    "props": {
+      "label": "Open a trade account",
+      "href": "/organization-request",
+      "displayMode": "button",
+      "buttonProps": { "variant": "secondary", "size": "large" },
+      "blockClass": "cta"
+    }
+  },
+  "flex-layout.col#heroImage": {
+    "props": {
+      "blockClass": "heroImage",
+      "width": "50%",
+      "horizontalAlign": "center",
+      "verticalAlign": "middle"
+    },
+    "children": ["image#hero"]
+  },
+  "image#hero": {
+    "props": {
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/155430-800-800/155584.jpg",
+      "alt": "Bosch Series 8 OptiMUM kitchen machine in red",
+      "link": { "url": "/appliances/cooking/kitchen-machines" },
+      "blockClass": "heroImage"
+    }
+  },
+
+  // 2. Departments
+  "flex-layout.row#departments": {
+    "props": { "blockClass": "section" },
+    "children": ["flex-layout.col#departments"]
+  },
+  "flex-layout.col#departments": {
+    "children": ["rich-text#departmentsTitle", "flex-layout.row#departmentTiles"]
+  },
+  "rich-text#departmentsTitle": {
+    "props": {
+      "blockClass": "sectionTitle",
+      "text": "## Shop by department"
+    }
+  },
+  "flex-layout.row#departmentTiles": {
+    "props": {
+      "blockClass": "departmentTiles",
+      "colGap": 4,
+      "preserveLayoutOnMobile": true,
+      "preventVerticalStretch": true
     },
     "children": [
-      "link#shoBy1",
-      "link#shoBy2",
-      "link#shoBy3",
-      "link#shoBy4",
-      "link#shoBy5",
-      "link#shoBy6"
+      "link#dept-appliances",
+      "link#dept-coffee",
+      "link#dept-home",
+      "link#dept-tv",
+      "link#dept-pc",
+      "link#dept-phones"
     ]
   },
-  "link#shoBy1": {
-    "children": ["image#shoBy1", "rich-text#cat1"],
+  "link#dept-appliances": {
+    "props": { "href": "/appliances", "blockClass": "departmentTile" },
+    "children": ["image#dept-appliances", "rich-text#dept-appliances"]
+  },
+  "image#dept-appliances": {
     "props": {
-      "href": "/apparel",
-      "blockClass": "shopByLink"
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/156085-400-400/ek-301650-1.jpg",
+      "alt": "Moccamaster coffee machine",
+      "blockClass": "departmentImage"
     }
   },
-  "link#shoBy2": {
-    "children": ["image#shoBy2", "rich-text#cat2"],
+  "rich-text#dept-appliances": {
+    "props": { "text": "Appliances", "blockClass": "departmentLabel" }
+  },
+  "link#dept-coffee": {
+    "props": { "href": "/coffee", "blockClass": "departmentTile" },
+    "children": ["image#dept-coffee", "rich-text#dept-coffee"]
+  },
+  "image#dept-coffee": {
     "props": {
-      "href": "/beverage",
-      "blockClass": "shopByLink"
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/156124-400-400/ek-106782-1.jpg",
+      "alt": "Stainless steel and wood coffee grinder",
+      "blockClass": "departmentImage"
     }
   },
-  "link#shoBy3": {
-    "children": ["image#shoBy3", "rich-text#cat3"],
+  "rich-text#dept-coffee": {
+    "props": { "text": "Coffee", "blockClass": "departmentLabel" }
+  },
+  "link#dept-home": {
+    "props": { "href": "/home---living", "blockClass": "departmentTile" },
+    "children": ["image#dept-home", "rich-text#dept-home"]
+  },
+  "image#dept-home": {
     "props": {
-      "href": "/safety",
-      "blockClass": "shopByLink"
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/155701-400-400/asa-42141021-1.jpg",
+      "alt": "ASA carbon dessert plate",
+      "blockClass": "departmentImage"
     }
   },
-  "link#shoBy4": {
-    "children": ["image#shoBy4", "rich-text#cat4"],
+  "rich-text#dept-home": {
+    "props": { "text": "Home & Living", "blockClass": "departmentLabel" }
+  },
+  "link#dept-tv": {
+    "props": { "href": "/tv---audio", "blockClass": "departmentTile" },
+    "children": ["image#dept-tv", "rich-text#dept-tv"]
+  },
+  "image#dept-tv": {
     "props": {
-      "href": "/Agribusiness",
-      "blockClass": "shopByLink"
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/155489-400-400/155647.jpg",
+      "alt": "Sony BRAVIA 7 television",
+      "blockClass": "departmentImage"
     }
   },
-  "link#shoBy5": {
-    "children": ["image#shoBy5", "rich-text#cat5"],
+  "rich-text#dept-tv": {
+    "props": { "text": "TV & Audio", "blockClass": "departmentLabel" }
+  },
+  "link#dept-pc": {
+    "props": { "href": "/pc---laptops", "blockClass": "departmentTile" },
+    "children": ["image#dept-pc", "rich-text#dept-pc"]
+  },
+  "image#dept-pc": {
     "props": {
-      "href": "/home-appliance",
-      "blockClass": "shopByLink"
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/155483-400-400/155640.jpg",
+      "alt": "MacBook Air 13.6 inch",
+      "blockClass": "departmentImage"
     }
   },
-  "link#shoBy6": {
-    "children": ["image#shoBy6", "rich-text#cat6"],
+  "rich-text#dept-pc": {
+    "props": { "text": "PC & Laptops", "blockClass": "departmentLabel" }
+  },
+  "link#dept-phones": {
+    "props": { "href": "/phones", "blockClass": "departmentTile" },
+    "children": ["image#dept-phones", "rich-text#dept-phones"]
+  },
+  "image#dept-phones": {
     "props": {
-      "href": "/computer",
-      "blockClass": "shopByLink"
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/155492-400-400/155650.png",
+      "alt": "iPhone 16 Pro in black titanium",
+      "blockClass": "departmentImage"
     }
   },
-  "image#shoBy1": {
-    "props": {
-      "src": "https://images.pexels.com/photos/4487444/pexels-photo-4487444.jpeg",
-      "blockClass": "shoByImage"
-    }
-  },
-  "image#shoBy2": {
-    "props": {
-      "src": "https://images.pexels.com/photos/1080696/pexels-photo-1080696.jpeg",
-      "blockClass": "shoByImage"
-    }
-  },
-  "image#shoBy3": {
-    "props": {
-      "src": "https://images.pexels.com/photos/8488010/pexels-photo-8488010.jpeg",
-      "blockClass": "shoByImage"
-    }
-  },
-  "image#shoBy4": {
-    "props": {
-      "src": "https://images.pexels.com/photos/8821015/pexels-photo-8821015.jpeg",
-      "blockClass": "shoByImage"
-    }
-  },
-  "image#shoBy5": {
-    "props": {
-      "src": "https://images.pexels.com/photos/6474446/pexels-photo-6474446.jpeg",
-      "blockClass": "shoByImage"
-    }
-  },
-  "image#shoBy6": {
-    "props": {
-      "src": "https://images.pexels.com/photos/4604566/pexels-photo-4604566.jpeg",
-      "blockClass": "shoByImage"
-    }
-  },
-  "rich-text#cat1": {
-    "props": {
-      "text": "Heavy Machinery",
-      "blockClass": "shopByCategory"
-    }
-  },
-  "rich-text#cat2": {
-    "props": {
-      "text": "Home & Decor",
-      "blockClass": "shopByCategory"
-    }
-  },
-  "rich-text#cat3": {
-    "props": {
-      "text": "Construction Safe PPE",
-      "blockClass": "shopByCategory"
-    }
-  },
-  "rich-text#cat4": {
-    "props": {
-      "text": "Tools",
-      "blockClass": "shopByCategory"
-    }
-  },
-  "rich-text#cat5": {
-    "props": {
-      "text": "Paints & Tinting",
-      "blockClass": "shopByCategory"
-    }
-  },
-  "rich-text#cat6": {
-    "props": {
-      "text": "Tiles & Bricks",
-      "blockClass": "shopByCategory"
-    }
+  "rich-text#dept-phones": {
+    "props": { "text": "Phones", "blockClass": "departmentLabel" }
   },
 
-  // Deprecated
-  // "flex-layout.row#shopByBrand": {
-  //   "children": ["flex-layout.col#shopByBrand"]
-  // },
-  // "flex-layout.col#shopByBrand": {
-  //   "props": {
-  //     "blockClass": "shopByBrand"
-  //   },
-  //   "children": [
-  //     "rich-text#sectionTitle",
-  //     "list-context.image-list#brandImages"
-  //   ]
-  // },
-  // "rich-text#sectionTitle": {
-  //   "props": {
-  //     "text": "### Shop by brand",
-  //     "blockClass": "sectionTitle"
-  //   }
-  // },
-  // "list-context.image-list#brandImages": {
-  //   "children": ["slider-layout#brand-images"],
-  //   "props": {
-  //     "height": 328,
-  //     "images": [
-  //       {
-  //         "image": "assets/placeholders/AppleBrand.png",
-  //         "description": "something something",
-  //         "link": {
-  //           "url": "/apple"
-  //         }
-  //       },
-  //       {
-  //         "image": "assets/placeholders/AppleBrand.png",
-  //         "description": "something something",
-  //         "link": {
-  //           "url": "/apple"
-  //         }
-  //       },
-  //       {
-  //         "image": "assets/placeholders/AppleBrand.png",
-  //         "description": "something something",
-  //         "link": {
-  //           "url": "/apple"
-  //         }
-  //       },
-  //       {
-  //         "image": "assets/placeholders/AppleBrand.png",
-  //         "description": "something something",
-  //         "link": {
-  //           "url": "/apple"
-  //         }
-  //       },
-  //       {
-  //         "image": "assets/placeholders/AppleBrand.png",
-  //         "description": "something something",
-  //         "link": {
-  //           "url": "/apple"
-  //         }
-  //       },
-  //       {
-  //         "image": "assets/placeholders/AppleBrand.png",
-  //         "description": "something something",
-  //         "link": {
-  //           "url": "/apple"
-  //         }
-  //       }
-  //     ]
-  //   }
-  // },
-  // "slider-layout#brand-images": {
-  //   "props": {
-  //     "blockClass": "brandSlider",
-  //     "itemsPerPage": {
-  //       "desktop": 6,
-  //       "tablet": 4,
-  //       "phone": 3
-  //     },
-  //     "infinite": false
-  //   }
-  // },
-
-  "flex-layout.row#shelf1": {
-    "children": ["list-context.product-list#productSlider"],
-    "props": {
-      "blockClass": "shelfComplete"
-    }
+  // 3. Offers: products with the largest current discount
+  "flex-layout.row#offers": {
+    "props": { "blockClass": "section" },
+    "children": ["flex-layout.col#offers"]
   },
-  "list-context.product-list#productSlider": {
+  "flex-layout.col#offers": {
+    "children": ["flex-layout.row#offersHead", "list-context.product-list#offers"]
+  },
+  "flex-layout.row#offersHead": {
+    "props": {
+      "blockClass": "sectionHead",
+      "colSizing": "auto",
+      "preventHorizontalStretch": true,
+      "preserveLayoutOnMobile": true
+    },
+    "children": ["rich-text#offersTitle", "flex-layout.col#spacer", "link#offersAll"]
+  },
+  "rich-text#offersTitle": {
+    "props": { "blockClass": "sectionTitle", "text": "## This week's offers" }
+  },
+  "link#offersAll": {
+    "props": { "label": "View all offers", "href": "/deals", "blockClass": "sectionLink" }
+  },
+  "list-context.product-list#offers": {
     "blocks": ["product-summary.shelf#complete"],
-    "children": ["slider-layout#products"],
+    "children": ["slider-layout#shelf"],
     "props": {
-      "orderBy": "OrderByReleaseDateDESC"
+      "orderBy": "OrderByBestDiscountDESC",
+      "hideUnavailableItems": true,
+      "maxItems": 10
     }
   },
-  "slider-layout#products": {
+  "slider-layout#shelf": {
     "props": {
-      "itemsPerPage": {
-        "desktop": 6,
-        "tablet": 3,
-        "phone": 1
-      },
+      "itemsPerPage": { "desktop": 5, "tablet": 3, "phone": 2 },
       "infinite": false,
-      "fullWidth": true,
-      "showPaginationDots": "desktopOnly",
+      "fullWidth": false,
       "showNavigationArrows": "desktopOnly",
-      "blockClass": "shelfStyle1"
+      "showPaginationDots": "never",
+      "blockClass": "shelf"
     }
   },
-  "slider-layout#productsMobile": {
+
+  // 4. Editorial tiles
+  "flex-layout.row#editorial": {
     "props": {
-      "itemsPerPage": {
-        "desktop": 6,
-        "tablet": 3,
-        "phone": 2
-      },
-      "infinite": false,
-      "fullWidth": true,
-      "showNavigationArrows": "desktopOnly",
-      "blockClass": "shelfStyle1"
+      "blockClass": ["section", "editorial"],
+      "colGap": 5
+    },
+    "children": ["link#editorialCoffee", "link#editorialKitchen"]
+  },
+  "link#editorialCoffee": {
+    "props": { "href": "/appliances/small-appliances/coffee-machines", "blockClass": "editorialTile" },
+    "children": ["flex-layout.row#editorialCoffee"]
+  },
+  "flex-layout.row#editorialCoffee": {
+    "props": {
+      "blockClass": "editorialInner",
+      "colSizing": "auto",
+      "verticalAlign": "middle",
+      "preserveLayoutOnMobile": true
+    },
+    "children": ["flex-layout.col#editorialCoffeeText", "image#editorialCoffee"]
+  },
+  "flex-layout.col#editorialCoffeeText": {
+    "props": { "blockClass": "editorialText", "verticalAlign": "middle" },
+    "children": ["rich-text#editorialCoffeeEyebrow", "rich-text#editorialCoffeeTitle", "rich-text#editorialCoffeeLink"]
+  },
+  "rich-text#editorialCoffeeEyebrow": {
+    "props": { "blockClass": "eyebrow", "text": "Coffee machines" }
+  },
+  "rich-text#editorialCoffeeTitle": {
+    "props": { "blockClass": "editorialTitle", "text": "### Filter, espresso or bean-to-cup: coffee done properly" }
+  },
+  "rich-text#editorialCoffeeLink": {
+    "props": { "blockClass": "editorialLink", "text": "Explore coffee machines" }
+  },
+  "image#editorialCoffee": {
+    "props": {
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/156085-500-500/ek-301650-1.jpg",
+      "alt": "Moccamaster Moccaserver coffee machine",
+      "blockClass": "editorialImage"
     }
   },
-  "flex-layout.row#imageBanners": {
+  "link#editorialKitchen": {
+    "props": { "href": "/appliances/cooking/kitchen-machines", "blockClass": "editorialTile" },
+    "children": ["flex-layout.row#editorialKitchen"]
+  },
+  "flex-layout.row#editorialKitchen": {
     "props": {
-      "blockClass": "imageBanners",
-      "preventHorizontalStretch": true
+      "blockClass": "editorialInner",
+      "colSizing": "auto",
+      "verticalAlign": "middle",
+      "preserveLayoutOnMobile": true
+    },
+    "children": ["flex-layout.col#editorialKitchenText", "image#editorialKitchen"]
+  },
+  "flex-layout.col#editorialKitchenText": {
+    "props": { "blockClass": "editorialText", "verticalAlign": "middle" },
+    "children": ["rich-text#editorialKitchenEyebrow", "rich-text#editorialKitchenTitle", "rich-text#editorialKitchenLink"]
+  },
+  "rich-text#editorialKitchenEyebrow": {
+    "props": { "blockClass": "eyebrow", "text": "Kitchen machines" }
+  },
+  "rich-text#editorialKitchenTitle": {
+    "props": { "blockClass": "editorialTitle", "text": "### Bake, knead and mix: kitchen machines from Bosch and more" }
+  },
+  "rich-text#editorialKitchenLink": {
+    "props": { "blockClass": "editorialLink", "text": "Explore kitchen machines" }
+  },
+  "image#editorialKitchen": {
+    "props": {
+      "src": "https://ekretailde.vteximg.com.br/arquivos/ids/155430-500-500/155584.jpg",
+      "alt": "Bosch kitchen machine with accessories",
+      "blockClass": "editorialImage"
+    }
+  },
+
+  // 5. Best sellers in Appliances
+  "flex-layout.row#bestSellers": {
+    "props": { "blockClass": "section" },
+    "children": ["flex-layout.col#bestSellers"]
+  },
+  "flex-layout.col#bestSellers": {
+    "children": ["flex-layout.row#bestSellersHead", "list-context.product-list#bestSellers"]
+  },
+  "flex-layout.row#bestSellersHead": {
+    "props": {
+      "blockClass": "sectionHead",
+      "colSizing": "auto",
+      "preventHorizontalStretch": true,
+      "preserveLayoutOnMobile": true
+    },
+    "children": ["rich-text#bestSellersTitle", "flex-layout.col#spacer", "link#bestSellersAll"]
+  },
+  "rich-text#bestSellersTitle": {
+    "props": { "blockClass": "sectionTitle", "text": "## Best sellers in appliances" }
+  },
+  "link#bestSellersAll": {
+    "props": { "label": "View all appliances", "href": "/appliances", "blockClass": "sectionLink" }
+  },
+  "list-context.product-list#bestSellers": {
+    "blocks": ["product-summary.shelf#complete"],
+    "children": ["slider-layout#shelf"],
+    "props": {
+      "category": "1",
+      "orderBy": "OrderByTopSaleDESC",
+      "hideUnavailableItems": true,
+      "maxItems": 10
+    }
+  },
+
+  // 6. What the store offers. Site Editor content: keep every claim true to the store's configuration.
+  "flex-layout.row#promises": {
+    "props": {
+      "blockClass": ["section", "promises"],
+      "colGap": 5
     },
     "children": [
-      "flex-layout.col#banner1",
-      "flex-layout.col#banner2",
-      "flex-layout.col#banner3"
+      "rich-text#promiseDelivery",
+      "rich-text#promiseSellers",
+      "rich-text#promiseTrade",
+      "rich-text#promiseReorder"
     ]
   },
-  "flex-layout.col#banner1": {
+  "rich-text#promiseDelivery": {
     "props": {
-      "preventVerticalStretch": true
+      "blockClass": "promise",
+      "text": "**Delivery you can plan**\n\nSee delivery options and dates for your postal code before you order."
+    }
+  },
+  "rich-text#promiseSellers": {
+    "props": {
+      "blockClass": "promise",
+      "text": "**Several sellers, one order**\n\nCompare offers from different sellers on each product and check out once."
+    }
+  },
+  "rich-text#promiseTrade": {
+    "props": {
+      "blockClass": "promise",
+      "text": "**Prices for your business**\n\nYour organization's price list, payment terms and quotes after you sign in."
+    }
+  },
+  "rich-text#promiseReorder": {
+    "props": {
+      "blockClass": "promise",
+      "text": "**Reorder in seconds**\n\nUse Quick Order to add products by reference or upload a list."
+    }
+  },
+
+  // 7. Trade banner
+  "flex-layout.row#trade": {
+    "props": {
+      "blockClass": ["section", "trade"],
+      "colSizing": "auto",
+      "verticalAlign": "middle"
     },
-    "children": [
-      "image#bannerFirst",
-      "rich-text#bannerTitle1",
-      "rich-text#bannerDesc1",
-      "rich-text#bannerLink1"
-    ]
+    "children": ["flex-layout.col#tradeText", "flex-layout.col#tradeLinks"]
   },
-  "flex-layout.col#banner2": {
-    "props": {
-      "preventVerticalStretch": true
-    },
-    "children": [
-      "image#bannerSecond",
-      "rich-text#bannerTitle2",
-      "rich-text#bannerDesc2",
-      "rich-text#bannerLink2"
-    ]
+  "flex-layout.col#tradeText": {
+    "props": { "blockClass": "tradeText", "width": "grow" },
+    "children": ["rich-text#tradeEyebrow", "rich-text#tradeTitle", "rich-text#tradeBody"]
   },
-  "flex-layout.col#banner3": {
-    "props": {
-      "preventVerticalStretch": true
-    },
-    "children": [
-      "image#bannerThird",
-      "rich-text#bannerTitle3",
-      "rich-text#bannerDesc3",
-      "rich-text#bannerLink3"
-    ]
+  "rich-text#tradeEyebrow": {
+    "props": { "blockClass": "eyebrow", "text": "For trade customers" }
   },
-  "image#bannerFirst": {
+  "rich-text#tradeTitle": {
+    "props": { "blockClass": "sectionTitle", "text": "## Buying for your business?" }
+  },
+  "rich-text#tradeBody": {
     "props": {
-      "src": "assets/banner1.png",
-      "maxHeight": 256,
-      "blockClass": "bannerThird"
+      "blockClass": "tradeBody",
+      "text": "Register your organization to get your own prices, add buyers and approvers, request quotes and reorder from your purchase history."
     }
   },
-  "image#bannerSecond": {
+  "flex-layout.col#tradeLinks": {
+    "props": { "blockClass": "tradeLinks", "verticalAlign": "middle" },
+    "children": ["link#tradeRegister", "link#tradeQuickOrder", "link#tradeQuotes"]
+  },
+  "link#tradeRegister": {
     "props": {
-      "src": "assets/banner2.jpg",
-      "maxHeight": 256,
-      "blockClass": "bannerThird"
+      "label": "Open a trade account",
+      "href": "/organization-request",
+      "displayMode": "button",
+      "buttonProps": { "variant": "primary", "size": "large" },
+      "blockClass": "cta"
     }
   },
-  "image#bannerThird": {
-    "props": {
-      "src": "assets/banner3.jpg",
-      "maxHeight": 256,
-      "blockClass": "bannerThird"
-    }
+  "link#tradeQuickOrder": {
+    "props": { "label": "Quick Order", "href": "/quickorder", "blockClass": "tradeLink" }
   },
-  "rich-text#bannerTitle1": {
-    "props": {
-      "text": "#### Bosch discount Week",
-      "blockClass": "bannerTitle",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerDesc1": {
-    "props": {
-      "text": "Power up your projects with exclusive Bosch deals. Top-quality tools now at unbeatable prices!”",
-      "blockClass": "bannerDesc",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerLink1": {
-    "props": {
-      "text": "See More",
-      "blockClass": "bannerLink",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerTitle2": {
-    "props": {
-      "text": "#### Escalade",
-      "blockClass": "bannerTitle",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerDesc2": {
-    "props": {
-      "text": "Unbeatable deals on premium paints & tinting solutions.Refresh your spaces at the best prices!",
-      "blockClass": "bannerDesc",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerLink2": {
-    "props": {
-      "text": "See More",
-      "blockClass": "bannerLink",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerTitle3": {
-    "props": {
-      "text": "#### Back to School",
-      "blockClass": "bannerTitle",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerDesc3": {
-    "props": {
-      "text": "Solid deals on cement, gravel, and stones.Build stronger for less – shop now!",
-      "blockClass": "bannerDesc",
-      "textAlignment": "CENTER"
-    }
-  },
-  "rich-text#bannerLink3": {
-    "props": {
-      "text": "See More",
-      "blockClass": "bannerLink",
-      "textAlignment": "CENTER"
-    }
-  },
-  "flex-layout.row#singleBanner": {
-    "props": {
-      "blockClass": "singleBanner"
-    },
-    "children": ["image#singleBanner"]
-  },
-  "image#singleBanner": {
-    "props": {
-      "src": "",
-      "maxHeight": 256
-    }
+  "link#tradeQuotes": {
+    "props": { "label": "My quotes", "href": "/b2b-quotes", "blockClass": "tradeLink" }
   }
 }

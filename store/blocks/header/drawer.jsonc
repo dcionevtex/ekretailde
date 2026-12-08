@@ -83,41 +83,45 @@
   "login#drawer": {
     "props": {
       "blockClass": "loginDrawer",
-      "iconLabel": "Se connecter",
+      "iconLabel": "Sign in",
       "mirrorTooltipToRight": true
     }
   },
   "rich-text#explore": {
     "props": {
-      "text": "## Explore",
+      "text": "## Departments",
       "blockClass": "menuTitle"
     }
   },
   "menu#drawer": {
     "props": {
-      "blockClass": "menuDrawer"
+      "blockClass": "menuDrawer",
+      "orientation": "vertical"
     },
     "children": [
-      "menu-item#apparel",
-      "menu-item#foodBeverage",
-      "menu-item#sporting",
-      "menu-item#agribusiness",
-      "menu-item#home",
-      "menu-item#software",
-      "menu-item#power-tools",
-      "menu-item#security"
+      "menu-item#appliances",
+      "menu-item#coffee",
+      "menu-item#home-living",
+      "menu-item#tv-audio",
+      "menu-item#pc-laptops",
+      "menu-item#phones",
+      "menu-item#gaming",
+      "menu-item#cameras",
+      "menu-item#lighting",
+      "menu-item#toys-baby",
+      "menu-item#office"
     ]
   },
-  "menu-item#apparel": {
+  "menu-item#appliances": {
     "props": {
-      "id": "menu-item-apparel",
+      "id": "menu-item-appliances",
       "type": "category",
       "highlight": false,
       "blockClass": "departItem",
       "iconPosition": "right",
       "itemProps": {
-        "text": "Apparel",
-        "categoryId": "9281"
+        "text": "Appliances",
+        "categoryId": "1"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -128,16 +132,16 @@
       }
     }
   },
-  "menu-item#foodBeverage": {
+  "menu-item#coffee": {
     "props": {
-      "id": "menu-item-food",
+      "id": "menu-item-coffee",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Food & Beverage",
-        "categoryId": "9282"
+        "text": "Coffee",
+        "categoryId": "39"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -148,16 +152,16 @@
       }
     }
   },
-  "menu-item#sporting": {
+  "menu-item#home-living": {
     "props": {
-      "id": "menu-item-sporting",
+      "id": "menu-item-home-living",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Sporting",
-        "categoryId": "9283"
+        "text": "Home & Living",
+        "categoryId": "48"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -168,16 +172,16 @@
       }
     }
   },
-  "menu-item#agribusiness": {
+  "menu-item#tv-audio": {
     "props": {
-      "id": "menu-item-agri",
+      "id": "menu-item-tv-audio",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Agribusiness",
-        "categoryId": "9284"
+        "text": "TV & Audio",
+        "categoryId": "15"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -188,16 +192,16 @@
       }
     }
   },
-  "menu-item#home": {
+  "menu-item#pc-laptops": {
     "props": {
-      "id": "menu-item-hme",
+      "id": "menu-item-pc-laptops",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Home Appliance",
-        "categoryId": "9285"
+        "text": "PC & Laptops",
+        "categoryId": "21"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -208,16 +212,16 @@
       }
     }
   },
-  "menu-item#software": {
+  "menu-item#phones": {
     "props": {
-      "id": "menu-item-software",
+      "id": "menu-item-phones",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Computer & Software",
-        "categoryId": "9286"
+        "text": "Phones",
+        "categoryId": "12"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -228,16 +232,16 @@
       }
     }
   },
-  "menu-item#power-tools": {
+  "menu-item#gaming": {
     "props": {
-      "id": "menu-item-power-tools",
+      "id": "menu-item-gaming",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Power Tools",
-        "categoryId": "9287"
+        "text": "Gaming",
+        "categoryId": "17"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",
@@ -248,16 +252,76 @@
       }
     }
   },
-  "menu-item#security": {
+  "menu-item#cameras": {
     "props": {
-      "id": "menu-item-security",
+      "id": "menu-item-cameras",
       "type": "category",
-      "iconPosition": "right",
       "highlight": false,
       "blockClass": "departItem",
+      "iconPosition": "right",
       "itemProps": {
-        "text": "Security",
-        "categoryId": "9288"
+        "text": "Cameras",
+        "categoryId": "23"
+      },
+      "iconProps": {
+        "id": "nav-thin-caret--right",
+        "size": 16,
+        "viewBox": "0 0 16 16",
+        "activeClassName": "active",
+        "mutedClassName": "menuItemIcon"
+      }
+    }
+  },
+  "menu-item#lighting": {
+    "props": {
+      "id": "menu-item-lighting",
+      "type": "category",
+      "highlight": false,
+      "blockClass": "departItem",
+      "iconPosition": "right",
+      "itemProps": {
+        "text": "Lighting",
+        "categoryId": "61"
+      },
+      "iconProps": {
+        "id": "nav-thin-caret--right",
+        "size": 16,
+        "viewBox": "0 0 16 16",
+        "activeClassName": "active",
+        "mutedClassName": "menuItemIcon"
+      }
+    }
+  },
+  "menu-item#toys-baby": {
+    "props": {
+      "id": "menu-item-toys-baby",
+      "type": "category",
+      "highlight": false,
+      "blockClass": "departItem",
+      "iconPosition": "right",
+      "itemProps": {
+        "text": "Toys & Baby",
+        "categoryId": "59"
+      },
+      "iconProps": {
+        "id": "nav-thin-caret--right",
+        "size": 16,
+        "viewBox": "0 0 16 16",
+        "activeClassName": "active",
+        "mutedClassName": "menuItemIcon"
+      }
+    }
+  },
+  "menu-item#office": {
+    "props": {
+      "id": "menu-item-office",
+      "type": "category",
+      "highlight": false,
+      "blockClass": "departItem",
+      "iconPosition": "right",
+      "itemProps": {
+        "text": "Office & Stationery",
+        "categoryId": "60"
       },
       "iconProps": {
         "id": "nav-thin-caret--right",

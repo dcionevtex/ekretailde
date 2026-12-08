@@ -10,8 +10,8 @@
   content: "My cart";
   font-size: 24px;
   line-height: 32px;
-  font-family: Roboto;
-  color: #000;
+  font-family: inherit;
+  color: var(--ink);
   font-weight: 500;
 }
 
@@ -21,7 +21,7 @@
 }
 
 .closeIconContainer {
-  background: #f3f9ff;
+  background: var(--ground);
   align-items: center;
   padding: 0px 24px;
 }
@@ -42,7 +42,7 @@
 }
 
 .minicartQuantityBadge {
-  background-color: #ff5f00;
+  background-color: var(--ink);
   font-weight: 700;
 }
 
@@ -53,11 +53,11 @@
 
 .minicartCheckoutButton :global(.vtex-button) {
   height: 52px;
-  background: #ff5f00;
+  background: var(--ink);
   border-radius: 4px;
   border: none;
   font-weight: 700;
-  font-family: Roboto;
+  font-family: inherit;
   font-size: 18px;
   line-height: 28px;
   outline: none;
